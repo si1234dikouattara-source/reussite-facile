@@ -19,3 +19,376 @@
 </main>
 <footer><div><a class="brand footer-brand" href="index.html"><span class="brand-mark">RF</span><span>Réussite <b>Facile</b></span></a><p>Un espace d'apprentissage pour progresser chaque jour.</p></div><div class="footer-links"><a href="a-propos.html">À propos</a><a href="confidentialite.html">Confidentialité</a><a href="contact.html">Contact</a></div><small>© <span id="year"></span> Réussite Facile. Tous droits réservés.</small></footer>
 <script src="data.js"></script><script src="script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours Éducatifs - E-Learning</title>
+<style>
+    /* ==========================================
+       COURS ÉDUCATIFS - Feuille de style
+       ========================================== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --primaire: #2563eb;
+        --primaire-fonce: #1e40af;
+        --secondaire: #f59e0b;
+        --fond: #f8fafc;
+        --carte: #ffffff;
+        --texte: #1e293b;
+        --texte-leger: #64748b;
+        --bordure: #e2e8f0;
+        --radius: 12px;
+        --ombre: 0 4px 6px -1px rgba(0,0,0,.1);
+    }
+
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: var(--fond);
+        color: var(--texte);
+        line-height: 1.6;
+    }
+
+    .conteneur { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- En-tête ---------- */
+    .entete {
+        background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+        color: #fff;
+        padding: 60px 0 80px;
+        text-align: center;
+    }
+    .entete h1 { font-size: 2.5rem; margin-bottom: 10px; }
+    .entete p { font-size: 1.15rem; opacity: .9; max-width: 600px; margin: 0 auto; }
+
+    /* ---------- Filtres ---------- */
+    .filtres {
+        display: flex; flex-wrap: wrap; gap: 10px;
+        justify-content: center; margin: -30px auto 40px;
+    }
+    .filtre-btn {
+        background: var(--carte);
+        border: 2px solid var(--bordure);
+        padding: 10px 22px; border-radius: 50px;
+        cursor: pointer; font-size: .95rem; font-weight: 600;
+        color: var(--texte-leger);
+        transition: all .25s ease;
+        box-shadow: var(--ombre);
+    }
+    .filtre-btn:hover, .filtre-btn.actif {
+        background: var(--primaire); color: #fff;
+        border-color: var(--primaire); transform: translateY(-2px);
+    }
+
+    /* ---------- Grille de cours ---------- */
+    .grille-cours {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 28px; padding-bottom: 60px;
+    }
+    .carte-cours {
+        background: var(--carte); border-radius: var(--radius);
+        overflow: hidden; box-shadow: var(--ombre);
+        display: flex; flex-direction: column;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .carte-cours:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0,0,0,.12); }
+
+    .carte-badge {
+        padding: 8px 16px; color: #fff;
+        font-size: .8rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: .5px;
+    }
+    .badge-developpement { background: #2563eb; }
+    .badge-langues { background: #10b981; }
+    .badge-sciences { background: #8b5cf6; }
+    .badge-mathematiques { background: #f59e0b; }
+    .badge-design { background: #ec4899; }
+
+    .carte-contenu { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+    .carte-contenu h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .carte-contenu p { color: var(--texte-leger); font-size: .95rem; flex: 1; }
+
+    .carte-meta {
+        display: flex; gap: 15px; margin: 15px 0;
+        font-size: .85rem; color: var(--texte-leger);
+    }
+    .niveau { font-weight: 700; }
+    .niveau.debutant { color: #10b981; }
+    .niveau.intermediaire { color: #f59e0b; }
+    .niveau.avance { color: #ef4444; }
+
+    .barre-progression {
+        height: 6px; background: var(--bordure);
+        border-radius: 3px; overflow: hidden; margin-bottom: 18px;
+    }
+    .barre-progression span {
+        display: block; height: 100%;
+        background: linear-gradient(90deg, var(--primaire), var(--secondaire));
+        border-radius: 3px;
+    }
+
+    .btn-cours {
+        display: block; text-align: center;
+        background: var(--primaire); color: #fff;
+        text-decoration: none; padding: 12px;
+        border-radius: 8px; font-weight: 600;
+        transition: background .25s ease;
+    }
+    .btn-cours:hover { background: var(--primaire-fonce); }
+
+    /* ---------- Section chapitres ---------- */
+    .chapitres-section { margin-bottom: 60px; }
+    .chapitres-section h2 { font-size: 1.8rem; margin-bottom: 20px; }
+    .chapitre {
+        background: var(--carte); border-radius: var(--radius);
+        margin-bottom: 14px; box-shadow: var(--ombre); overflow: hidden;
+    }
+    .chapitre-titre {
+        width: 100%; text-align: left;
+        background: none; border: none; cursor: pointer;
+        padding: 18px 22px; font-size: 1.05rem; font-weight: 600;
+        display: flex; justify-content: space-between; align-items: center;
+        color: var(--texte);
+    }
+    .chapitre-titre::after { content: '▾'; color: var(--primaire); transition: transform .3s; }
+    .chapitre.ouvert .chapitre-titre::after { transform: rotate(180deg); }
+    .chapitre-contenu {
+        max-height: 0; overflow: hidden;
+        transition: max-height .35s ease;
+    }
+    .chapitre.ouvert .chapitre-contenu { max-height: 600px; }
+    .chapitre-contenu ul { list-style: none; padding: 0 22px 18px; }
+    .chapitre-contenu li {
+        padding: 8px 0; border-bottom: 1px solid var(--bordure);
+        font-size: .95rem; color: var(--texte-leger);
+        display: flex; align-items: center; gap: 10px;
+    }
+    .chapitre-contenu li::before { content: '📄'; }
+    .chapitre-contenu li:last-child { border-bottom: none; }
+
+    /* ---------- Pied de page ---------- */
+    .pied {
+        background: #0f172a; color: #94a3b8;
+        text-align: center; padding: 30px 0;
+        font-size: .9rem;
+    }
+
+    @media (max-width: 640px) {
+        .entete h1 { font-size: 1.8rem; }
+        .grille-cours { grid-template-columns: 1fr; }
+    }
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- ============ EN-TÊTE ============ -->
+<header class="entete">
+    <div class="conteneur">
+        <h1>📚 Nos Cours Éducatifs</h1>
+        <p>Apprenez à votre rythme avec des cours conçus par des experts. Développement, langues, sciences et plus encore.</p>
+    </div>
+</header>
+
+<div class="conteneur">
+
+    <!-- ============ FILTRES PAR CATÉGORIE ============ -->
+    <nav class="filtres" aria-label="Filtrer les cours">
+        <button class="filtre-btn actif" data-filtre="tous">Tous</button>
+        <button class="filtre-btn" data-filtre="developpement">Développement</button>
+        <button class="filtre-btn" data-filtre="langues">Langues</button>
+        <button class="filtre-btn" data-filtre="sciences">Sciences</button>
+        <button class="filtre-btn" data-filtre="mathematiques">Mathématiques</button>
+        <button class="filtre-btn" data-filtre="design">Design</button>
+    </nav>
+
+    <!-- ============ GRILLE DES COURS ============ -->
+    <main class="grille-cours" id="grilleCours">
+
+        <article class="carte-cours" data-categorie="developpement">
+            <div class="carte-badge badge-developpement">Développement</div>
+            <div class="carte-contenu">
+                <h3>HTML &amp; CSS - Les bases</h3>
+                <p>Créez vos premières pages web : structure HTML, mise en forme CSS, couleurs, polices et mise en page responsive.</p>
+                <div class="carte-meta">
+                    <span>⏱ 12 leçons · 6h</span>
+                    <span class="niveau debutant">Débutant</span>
+                </div>
+                <div class="barre-progression"><span style="width:100%"></span></div>
+                <a href="#chapitres" class="btn-cours">Commencer le cours</a>
+            </div>
+        </article>
+
+        <article class="carte-cours" data-categorie="developpement">
+            <div class="carte-badge badge-developpement">Développement</div>
+            <div class="carte-contenu">
+                <h3>JavaScript moderne</h3>
+                <p>Maîtrisez les variables, les fonctions, le DOM, les événements et les requêtes API pour rendre vos sites interactifs.</p>
+                <div class="carte-meta">
+                    <span>⏱ 20 leçons · 15h</span>
+                    <span class="niveau intermediaire">Intermédiaire</span>
+                </div>
+                <div class="barre-progression"><span style="width:70%"></span></div>
+                <a href="#chapitres" class="btn-cours">Commencer le cours</a>
+            </div>
+        </article>
+
+        <article class="carte-cours" data-categorie="langues">
+            <div class="carte-badge badge-langues">Langues</div>
+            <div class="carte-contenu">
+                <h3>Anglais - Niveau A2</h3>
+                <p>Grammaire essentielle, vocabulaire courant et conversation pour communiquer au quotidien en anglais.</p>
+                <div class="carte-meta">
+                    <span>⏱ 25 leçons · 10h</span>
+                    <span class="niveau debutant">Débutant</span>
+                </div>
+                <div class="barre-progression"><span style="width:45%"></span></div>
+                <a href="#chapitres" class="btn-cours">Commencer le cours</a>
+            </div>
+        </article>
+
+        <article class="carte-cours" data-categorie="sciences">
+            <div class="carte-badge badge-sciences">Sciences</div>
+            <div class="carte-contenu">
+                <h3>Introduction à la biologie</h3>
+                <p>La cellule, la génétique, l'évolution et les grands équilibres des écosystèmes expliqués simplement.</p>
+                <div class="carte-meta">
+                    <span>⏱ 18 leçons · 12h</span>
+                    <span class="niveau debutant">Débutant</span>
+                </div>
+                <div class="barre-progression"><span style="width:80%"></span></div>
+                <a href="#chapitres" class="btn-cours">Commencer le cours</a>
+            </div>
+        </article>
+
+        <article class="carte-cours" data-categorie="mathematiques">
+            <div class="carte-badge badge-mathematiques">Mathématiques</div>
+            <div class="carte-contenu">
+                <h3>Algèbre niveau lycée</h3>
+                <p>Équations, fonctions, polynômes et suites : toutes les notions clés avec des exercices corrigés pas à pas.</p>
+                <div class="carte-meta">
+                    <span>⏱ 22 leçons · 14h</span>
+                    <span class="niveau intermediaire">Intermédiaire</span>
+                </div>
+                <div class="barre-progression"><span style="width:60%"></span></div>
+                <a href="#chapitres" class="btn-cours">Commencer le cours</a>
+            </div>
+        </article>
+
+        <article class="carte-cours" data-categorie="design">
+            <div class="carte-badge badge-design">Design</div>
+            <div class="carte-contenu">
+                <h3>UI/UX Design Fondamentaux</h3>
+                <p>Théorie des couleurs, typographie, wireframes et prototypage pour concevoir des interfaces agréables.</p>
+                <div class="carte-meta">
+                    <span>⏱ 15 leçons · 9h</span>
+                    <span class="niveau avance">Avancé</span>
+                </div>
+                <div class="barre-progression"><span style="width:30%"></span></div>
+                <a href="#chapitres" class="btn-cours">Commencer le cours</a>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- ============ PLAN DÉTAILLÉ DES CHAPITRES ============ -->
+    <section class="chapitres-section" id="chapitres">
+        <h2>📖 Plan détaillé : HTML &amp; CSS</h2>
+
+        <div class="chapitre ouvert">
+            <button class="chapitre-titre">Chapitre 1 : Introduction au HTML</button>
+            <div class="chapitre-contenu">
+                <ul>
+                    <li>1.1 — Qu'est-ce que le HTML ?</li>
+                    <li>1.2 — Structure d'une page HTML</li>
+                    <li>1.3 — Les balises essentielles (titres, paragraphes, liens)</li>
+                    <li>1.4 — Les images et les listes</li>
+                    <li>Quiz de fin de chapitre</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapitre">
+            <button class="chapitre-titre">Chapitre 2 : Les bases du CSS</button>
+            <div class="chapitre-contenu">
+                <ul>
+                    <li>2.1 — Syntaxe CSS et sélecteurs</li>
+                    <li>2.2 — Couleurs, arrière-plans et bordures</li>
+                    <li>2.3 — Polices et texte</li>
+                    <li>2.4 — Le modèle de boîte (box model)</li>
+                    <li>Quiz de fin de chapitre</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapitre">
+            <button class="chapitre-titre">Chapitre 3 : Mise en page</button>
+            <div class="chapitre-contenu">
+                <ul>
+                    <li>3.1 — Display : block, inline, flex</li>
+                    <li>3.2 — CSS Grid</li>
+                    <li>3.3 — Le responsive design et les media queries</li>
+                    <li>Projet pratique : créer une page de présentation</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chapitre">
+            <button class="chapitre-titre">Chapitre 4 : Animation et transitions</button>
+            <div class="chapitre-contenu">
+                <ul>
+                    <li>4.1 — Les transitions CSS</li>
+                    <li>4.2 — Les animations @keyframes</li>
+                    <li>4.3 — Effets au survol et micro-interactions</li>
+                    <li>Projet final : site vitrine complet</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- ============ PIED DE PAGE ============ -->
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Plateforme Éducative — Tous droits réservés.</p>
+    </div>
+</footer>
+
+<script>
+    /* ==========================================
+       LOGIQUE JAVASCRIPT - Cours éducatifs
+       ========================================== */
+
+    // ----- Filtrage des cours par catégorie -----
+    const boutonsFiltre = document.querySelectorAll('.filtre-btn');
+    const cartes = document.querySelectorAll('.carte-cours');
+
+    boutonsFiltre.forEach(bouton => {
+        bouton.addEventListener('click', () => {
+            // Mise à jour de l'état actif
+            boutonsFiltre.forEach(b => b.classList.remove('actif'));
+            bouton.classList.add('actif');
+
+            const filtre = bouton.dataset.filtre;
+            cartes.forEach(carte => {
+                const visible = filtre === 'tous' || carte.dataset.categorie === filtre;
+                carte.style.display = visible ? 'flex' : 'none';
+            });
+        });
+    });
+
+    // ----- Accordéon des chapitres -----
+    document.querySelectorAll('.chapitre-titre').forEach(titre => {
+        titre.addEventListener('click', () => {
+            titre.parentElement.classList.toggle('ouvert');
+        });
+    });
+</script>
+
+</body>
+  </html>
